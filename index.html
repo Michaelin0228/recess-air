@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RecessAir / 小息空氣</title>
+    <meta
+      name="description"
+      content="A student-built Hong Kong school-day planner that turns official AQHI readings into clear advice for walking to school, recess, PE, and after-school training."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <div class="brand">
+          <h1 id="app-name">小息空氣</h1>
+          <p id="tagline">把香港官方空氣質素健康指數，變成清楚的校園戶外安排。</p>
+        </div>
+        <button type="button" class="lang-btn" id="lang-btn">English</button>
+      </header>
+
+      <div class="hero">
+        <section class="stamp" id="stamp" aria-live="polite">
+          <div class="badge" id="badge"></div>
+          <div class="aqhi-number" id="aqhi-number">–</div>
+          <div>
+            <div class="risk" id="risk-line"></div>
+            <div class="meta" id="updated-line"></div>
+          </div>
+          <div class="scale" aria-hidden="true">
+            <span class="n1">1</span><span class="n2">2</span><span class="n3">3</span>
+            <span class="n4">4</span><span class="n5">5</span><span class="n6">6</span>
+            <span class="n7">7</span><span class="n8">8</span><span class="n9">9</span>
+            <span class="n10">10</span><span class="n11">10+</span>
+          </div>
+        </section>
+
+        <form class="panel controls" onsubmit="return false;">
+          <label>
+            <span id="choose-school">學校附近監測站</span>
+            <select id="school-select"></select>
+          </label>
+          <label>
+            <span id="choose-roadside">上學路段路邊站（可選）</span>
+            <select id="roadside-select"></select>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="illness-input" />
+            <span>
+              <span id="illness-text">我有心臟病或呼吸系統疾病（例如哮喘）</span>
+              <small class="hint" id="illness-help"></small>
+            </span>
+          </label>
+          <p class="hint" id="audience-note"></p>
+        </form>
+      </div>
+
+      <div class="banner" id="banner" hidden>
+        <span id="banner-text"></span>
+        <button type="button" class="lang-btn" id="retry-btn">Retry</button>
+      </div>
+
+      <div class="grid-2">
+        <section class="panel">
+          <h2 id="plan-title">今日校園戶外安排</h2>
+          <div class="activities" id="plan"></div>
+          <div class="compare" id="compare" hidden></div>
+        </section>
+        <section class="panel">
+          <h2 id="official-title">環保署官方建議</h2>
+          <blockquote class="quote" id="official-quote"></blockquote>
+          <p class="source" id="official-source"></p>
+          <h2 id="how-title">如何閱讀</h2>
+          <p class="hint" id="how-body"></p>
+        </section>
+      </div>
+
+      <section class="city">
+        <h2 id="city-title">全港監測站</h2>
+        <p class="hint" id="city-summary"></p>
+        <div class="stations" id="stations"></div>
+      </section>
+
+      <section class="demo-box panel">
+        <h2 id="demo-title">試看不同空氣質素日</h2>
+        <p class="hint" id="demo-help"></p>
+        <div class="demo-actions">
+          <div id="demo-buttons"></div>
+          <button type="button" id="demo-live">返回即時數據</button>
+        </div>
+      </section>
+
+      <footer>
+        <p id="disclaimer"></p>
+        <p id="footer-data"></p>
+      </footer>
+    </div>
+
+    <script src="js/advice.js"></script>
+    <script src="js/stations.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
